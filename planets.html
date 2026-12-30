@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Planets Atlas — Solar System Explorer for Kids</title>
+    <meta name="description" content="Compare sizes, distances, moons, atmospheres, and field notes for all eight planets in our Solar System." />
+    <link rel="stylesheet" href="style.css" />
+    <script src="script.js" defer></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">Skip to content</a>
+
+    <header class="site-header">
+      <div class="container header-inner">
+        <a href="index.html" class="brand-wordmark">Solar System Explorer</a>
+
+        <nav class="site-nav" id="site-nav" data-site-nav aria-label="Primary navigation">
+          <a href="index.html" class="nav-link">Home</a>
+          <a href="planets.html" class="nav-link" aria-current="page">Planets</a>
+          <a href="calculator.html" class="nav-link">Calculator</a>
+          <a href="about.html" class="nav-link">About</a>
+        </nav>
+
+        <div class="header-action">
+          <a href="calculator.html" class="btn btn-primary header-cta">Weigh Yourself</a>
+          <button type="button" class="nav-toggle" data-nav-toggle aria-expanded="false" aria-controls="site-nav">Menu</button>
+        </div>
+      </div>
+    </header>
+
+    <main id="main-content">
+      <section class="page-hero">
+        <div class="container">
+          <p class="kicker">Planetary Field Atlas<span class="kicker-sep">·</span>Observatory Records</p>
+          <h1>Meet All Eight Planets</h1>
+          <p>
+            Filter by planet type, compare widths and distances side by side, and open any world's dossier to inspect its day length, moons, temperature, and sky composition.
+          </p>
+        </div>
+      </section>
+
+      <section class="section-tight">
+        <div class="container">
+          <!-- Featured Telescope Captures -->
+          <div class="atlas-photo-row">
+            <article class="atlas-photo-card">
+              <img src="images/mars-surface.jpg" alt="Telescope view of planet Mars showing rusty deserts and white polar ice cap" referrerpolicy="no-referrer" />
+              <div class="atlas-photo-body">
+                <span class="muted" style="font-size:0.78rem; color:#9eb0c9;">Telescope Note · Inner Rocky</span>
+                <h3>Mars Polar Ice &amp; Canyons</h3>
+                <p>Home to Valles Marineris, a canyon system stretching as wide as an entire continent on Earth.</p>
+                <a href="calculator.html?planet=mars">Test Mars Gravity</a>
+              </div>
+            </article>
+
+            <article class="atlas-photo-card">
+              <img src="images/saturn-rings.jpg" alt="Telescope view of Saturn showing pale gold bands and detailed concentric icy rings" referrerpolicy="no-referrer" />
+              <div class="atlas-photo-body">
+                <span class="muted" style="font-size:0.78rem; color:#9eb0c9;">Telescope Note · Gas Giant</span>
+                <h3>Saturn &amp; the Cassini Division</h3>
+                <p>Billions of drifting ice and rock pieces form concentric rings separated by dark gravitational gaps.</p>
+                <a href="calculator.html?planet=saturn">Test Saturn Gravity</a>
+              </div>
+            </article>
+          </div>
+
+          <!-- Interactive Scale Comparison Strip -->
+          <div class="scale-box">
+            <div class="scale-box-head">
+              <h2>Observatory Scale Comparator</h2>
+              <div class="segmented" role="group" aria-label="Scale comparison metric">
+                <button type="button" class="seg-btn is-active" data-scale-mode="diameter">Width (Diameter)</button>
+                <button type="button" class="seg-btn" data-scale-mode="distance">Distance from Sun</button>
+              </div>
+            </div>
+            <div class="scale-rows" id="scale-rows" aria-live="polite">
+              <!-- Populated by script.js -->
+            </div>
+          </div>
+
+          <!-- Filter & Sort Controls -->
+          <div class="controls-bar">
+            <div class="segmented" role="group" aria-label="Filter planets by type">
+              <button type="button" class="seg-btn is-active" data-filter="all">All Worlds</button>
+              <button type="button" class="seg-btn" data-filter="rocky">Inner Rocky</button>
+              <button type="button" class="seg-btn" data-filter="gas">Gas Giants</button>
+              <button type="button" class="seg-btn" data-filter="ice">Ice Giants</button>
+            </div>
+
+            <div style="display:flex; flex-wrap:wrap; align-items:center; gap:1rem;">
+              <span class="muted" id="planet-count" style="font-size:0.86rem;">Showing 8 of 8 planets</span>
+              <label class="sort-control" for="planet-sort">
+                <span>Sort by</span>
+                <select id="planet-sort">
+                  <option value="distance">Distance from Sun</option>
+                  <option value="size">Largest First</option>
+                  <option value="year">Shortest Year</option>
+                  <option value="gravity">Strongest Gravity</option>
+                </select>
+              </label>
+            </div>
+          </div>
+
+          <!-- Planet Cards Grid -->
+          <div class="planets-grid" id="planets-grid" aria-live="polite">
+            <!-- Populated by script.js -->
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Accessible Inspection Modal -->
+    <div class="modal-backdrop" id="planet-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+      <div class="modal-dialog">
+        <div class="modal-head">
+          <h2 id="modal-title">Planet Field Dossier</h2>
+          <button type="button" class="modal-close" id="modal-close">Close</button>
+        </div>
+        <div class="modal-body" id="modal-body">
+          <!-- Populated dynamically -->
+        </div>
+        <div class="modal-foot">
+          <span class="muted" style="font-size:0.84rem;">Press Escape to close dossier</span>
+          <a href="calculator.html" class="btn btn-brass" id="modal-calc-link">Calculate Weight</a>
+        </div>
+      </div>
+    </div>
+
+    <footer class="site-footer">
+      <div class="container">
+        <div class="footer-credits-lockup" aria-label="Equal project credits">
+          <div class="footer-credit-box">
+            <span class="footer-credit-title">CMR School, Kundapally</span>
+            <span class="footer-credit-sub">Student Astronomy &amp; Science Showcase</span>
+          </div>
+          <div class="footer-credit-box">
+            <span class="footer-credit-title">Powered by Oroindia.com</span>
+            <span class="footer-credit-sub">Learning Platform &amp; Digital Partner</span>
+          </div>
+        </div>
+
+        <div class="footer-bottom">
+          <span>Solar System Explorer for Kids · Crisp Observatory Static Edition</span>
+          <nav class="footer-nav" aria-label="Footer navigation">
+            <a href="index.html">Home</a>
+            <a href="planets.html">Planets</a>
+            <a href="calculator.html">Calculator</a>
+            <a href="about.html">About</a>
+          </nav>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

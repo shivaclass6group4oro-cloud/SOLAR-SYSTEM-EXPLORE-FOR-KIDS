@@ -1,0 +1,6 @@
+{
+  "name": "Solar System Explorer for Kids",
+  "description": "A crisp observatory-style multi-page static website for kids featuring slow orbital CSS rings, an interactive planetary atlas, and a weight-on-planets calculator. Credited equally to CMR School, Kundapally and Powered by Oroindia.com.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

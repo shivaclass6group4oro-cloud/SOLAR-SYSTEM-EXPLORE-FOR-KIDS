@@ -1,0 +1,249 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Weight on Planets Calculator — Solar System Explorer for Kids</title>
+    <meta name="description" content="Calculate how much you or any object would weigh on every planet, Earth's Moon, and the Sun — plus see how high you could jump." />
+    <link rel="stylesheet" href="style.css" />
+    <script src="script.js" defer></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">Skip to content</a>
+
+    <header class="site-header">
+      <div class="container header-inner">
+        <a href="index.html" class="brand-wordmark">Solar System Explorer</a>
+
+        <nav class="site-nav" id="site-nav" data-site-nav aria-label="Primary navigation">
+          <a href="index.html" class="nav-link">Home</a>
+          <a href="planets.html" class="nav-link">Planets</a>
+          <a href="calculator.html" class="nav-link" aria-current="page">Calculator</a>
+          <a href="about.html" class="nav-link">About</a>
+        </nav>
+
+        <div class="header-action">
+          <a href="planets.html" class="btn btn-secondary header-cta">Explore Planets</a>
+          <button type="button" class="nav-toggle" data-nav-toggle aria-expanded="false" aria-controls="site-nav">Menu</button>
+        </div>
+      </div>
+    </header>
+
+    <main id="main-content">
+      <section class="page-hero">
+        <div class="container">
+          <p class="kicker">Gravity Sandbox<span class="kicker-sep">·</span>10 Celestial Bodies</p>
+          <h1>Weight on Planets Calculator</h1>
+          <p>
+            Gravity pulls differently on every world. Enter a weight below to tilt the observatory balance scale, estimate your jump height, and compare all eight planets alongside the Moon and Sun.
+          </p>
+        </div>
+      </section>
+
+      <section class="section-tight">
+        <div class="container">
+          <div class="calc-layout">
+            <!-- Left Control Column -->
+            <aside class="calc-controls" aria-label="Weight calculator controls">
+              <div class="field-group">
+                <div class="field-label-row">
+                  <span class="field-label">Units</span>
+                </div>
+                <div class="segmented" style="width:100%;" role="group" aria-label="Weight unit selector">
+                  <button type="button" class="seg-btn is-active" style="flex:1;" data-unit="kg">Kilograms (kg)</button>
+                  <button type="button" class="seg-btn" style="flex:1;" data-unit="lb">Pounds (lb)</button>
+                </div>
+              </div>
+
+              <div class="field-group">
+                <div class="field-label-row">
+                  <label class="field-label" for="calc-weight-input">Your Earth Weight</label>
+                  <span class="field-value" id="calc-slider-readout">38 kg</span>
+                </div>
+                <div class="weight-input-wrap">
+                  <input id="calc-weight-input" type="number" min="0.1" max="1000" step="0.5" value="38" />
+                </div>
+                <input id="calc-weight-slider" class="range-slider" type="range" min="1" max="150" step="0.5" value="38" aria-label="Adjust Earth weight slider" />
+                <div class="range-ticks" id="calc-range-ticks" aria-hidden="true">
+                  <span>1 kg</span><span>50 kg</span><span>100 kg</span><span>150 kg</span>
+                </div>
+              </div>
+
+              <div class="field-group">
+                <div class="field-label-row">
+                  <span class="field-label">Quick Presets</span>
+                </div>
+                <div class="preset-row" style="margin-bottom:0;">
+                  <button type="button" class="preset-btn" data-calc-preset="5">School Bag (5 kg)</button>
+                  <button type="button" class="preset-btn" data-calc-preset="24">Bicycle (24 kg)</button>
+                  <button type="button" class="preset-btn is-active" data-calc-preset="38">Student (38 kg)</button>
+                  <button type="button" class="preset-btn" data-calc-preset="80">Astronaut (80 kg)</button>
+                </div>
+              </div>
+
+              <div class="field-group">
+                <label class="field-label" for="calc-world-select" style="display:block; margin-bottom:0.45rem;">Compare Earth Against</label>
+                <select id="calc-world-select" class="calc-select">
+                  <option value="mercury">Mercury (0.38×)</option>
+                  <option value="venus">Venus (0.91×)</option>
+                  <option value="earth">Earth (1.00×)</option>
+                  <option value="moon">Earth's Moon (0.165×)</option>
+                  <option value="mars" selected>Mars (0.38×)</option>
+                  <option value="jupiter">Jupiter (2.53×)</option>
+                  <option value="saturn">Saturn (1.07×)</option>
+                  <option value="uranus">Uranus (0.89×)</option>
+                  <option value="neptune">Neptune (1.14×)</option>
+                  <option value="sun">The Sun (27.9×)</option>
+                </select>
+              </div>
+
+              <div class="calc-action-row">
+                <button type="button" class="btn btn-secondary" id="calc-reset-btn">Reset</button>
+                <button type="button" class="btn btn-primary" id="calc-print-btn">Print Sheet</button>
+              </div>
+            </aside>
+
+            <!-- Right Interactive Stage -->
+            <div class="calc-stage">
+              <div class="balance-banner">
+                <div class="balance-readouts" aria-live="polite">
+                  <div class="readout-box">
+                    <div class="readout-kicker">Earth Reference</div>
+                    <div class="readout-big" id="readout-earth">38.0 kg</div>
+                    <div class="readout-sub">9.81 m/s² surface pull</div>
+                  </div>
+                  <div class="readout-box">
+                    <div class="readout-kicker" id="readout-target-label">Weight on Mars</div>
+                    <div class="readout-big is-accent" id="readout-target">14.4 kg</div>
+                    <div class="readout-sub" id="readout-target-sub">3.71 m/s² surface pull</div>
+                  </div>
+                  <div class="readout-box">
+                    <div class="readout-kicker">Gravity Ratio</div>
+                    <div class="readout-big" id="readout-ratio">0.38×</div>
+                    <div class="readout-sub">Compared to Earth</div>
+                  </div>
+                </div>
+
+                <!-- Observatory Balance Beam SVG -->
+                <div class="balance-svg-wrap" aria-hidden="true">
+                  <svg viewBox="0 0 520 148" width="100%" height="148" role="presentation">
+                    <!-- Pedestal base -->
+                    <line x1="180" y1="138" x2="340" y2="138" stroke="#6f87aa" stroke-width="3" stroke-linecap="round" />
+                    <polygon points="260,62 246,138 274,138" fill="#1e2f4b" stroke="#859fc4" stroke-width="1.5" />
+                    <!-- Tilting beam -->
+                    <g id="balance-beam" class="balance-beam">
+                      <line x1="76" y1="62" x2="444" y2="62" stroke="#e0a33b" stroke-width="4" stroke-linecap="round" />
+                      <!-- Left pan (Earth) -->
+                      <line x1="92" y1="62" x2="64" y2="104" stroke="#9eb0c9" stroke-width="1.5" />
+                      <line x1="92" y1="62" x2="120" y2="104" stroke="#9eb0c9" stroke-width="1.5" />
+                      <rect x="44" y="102" width="96" height="22" rx="4" fill="#1d5ca3" stroke="#9dc4f0" stroke-width="1" />
+                      <text x="92" y="117" text-anchor="middle" fill="#ffffff" font-family="monospace" font-size="11" font-weight="bold" id="pan-left-text">38.0 kg</text>
+                      <text x="92" y="49" text-anchor="middle" fill="#c9d8ed" font-family="sans-serif" font-size="11" font-weight="bold">Earth</text>
+                      <!-- Right pan (Selected world) -->
+                      <line x1="428" y1="62" x2="400" y2="104" stroke="#9eb0c9" stroke-width="1.5" />
+                      <line x1="428" y1="62" x2="456" y2="104" stroke="#9eb0c9" stroke-width="1.5" />
+                      <rect x="380" y="102" width="96" height="22" rx="4" fill="#b87314" stroke="#f0c778" stroke-width="1" />
+                      <text x="428" y="117" text-anchor="middle" fill="#ffffff" font-family="monospace" font-size="11" font-weight="bold" id="pan-right-text">14.4 kg</text>
+                      <text x="428" y="49" text-anchor="middle" fill="#f3d28c" font-family="sans-serif" font-size="11" font-weight="bold" id="pan-right-title">Mars</text>
+                    </g>
+                    <!-- Center brass pivot -->
+                    <circle cx="260" cy="62" r="8" fill="#e0a33b" stroke="#0e1729" stroke-width="2" />
+                  </svg>
+                </div>
+              </div>
+
+              <div class="balance-story" id="balance-story" aria-live="polite">
+                <!-- Populated by script.js -->
+              </div>
+
+              <div class="jump-panel">
+                <div>
+                  <strong style="font-size:0.95rem; display:block; margin-bottom:0.2rem;">Estimated Jump Height Bonus</strong>
+                  <span style="font-size:0.88rem; color: var(--ink-secondary);" id="jump-label">
+                    Based on a 40 cm vertical jump on Earth.
+                  </span>
+                  <div class="jump-meter-track" aria-hidden="true">
+                    <div class="jump-meter-fill" id="jump-meter-fill" style="width: 42%;"></div>
+                  </div>
+                </div>
+                <div class="jump-number" id="jump-number">1.05 m</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Full 10-World Table -->
+          <div class="table-wrap">
+            <div class="table-toolbar">
+              <h2>Full Solar System Weight Chart</h2>
+              <label class="sort-control" for="calc-table-sort">
+                <span>Order rows</span>
+                <select id="calc-table-sort">
+                  <option value="distance">Observatory Order</option>
+                  <option value="heaviest">Heaviest First</option>
+                  <option value="lightest">Lightest First</option>
+                </select>
+              </label>
+            </div>
+
+            <table class="observatory-table">
+              <thead>
+                <tr>
+                  <th scope="col">World</th>
+                  <th scope="col">Type</th>
+                  <th scope="col" class="num-col">Gravity ×</th>
+                  <th scope="col">Relative Pull</th>
+                  <th scope="col" class="num-col">Calculated Weight</th>
+                  <th scope="col" class="num-col">40 cm Jump Becomes</th>
+                </tr>
+              </thead>
+              <tbody id="calc-table-body">
+                <!-- Populated by script.js -->
+              </tbody>
+            </table>
+          </div>
+
+          <!-- Science Explainer -->
+          <div class="explainer-grid">
+            <div class="explainer-item">
+              <h3>Mass Never Changes</h3>
+              <p>Mass measures how much "stuff" makes up your body. Whether you stand in Kundapally or float near Saturn, your mass stays identical.</p>
+            </div>
+            <div class="explainer-item">
+              <h3>Weight Needs Gravity</h3>
+              <p>Weight measures how strongly a planet's gravity pulls on your mass. Bigger, denser planets pull harder and make a scale read higher.</p>
+            </div>
+            <div class="explainer-item">
+              <h3>Click Any Row Above</h3>
+              <p>Tap or select any row in the weight chart to move the balance scale to that world and see the jump height comparison right away.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container">
+        <div class="footer-credits-lockup" aria-label="Equal project credits">
+          <div class="footer-credit-box">
+            <span class="footer-credit-title">CMR School, Kundapally</span>
+            <span class="footer-credit-sub">Student Astronomy &amp; Science Showcase</span>
+          </div>
+          <div class="footer-credit-box">
+            <span class="footer-credit-title">Powered by Oroindia.com</span>
+            <span class="footer-credit-sub">Learning Platform &amp; Digital Partner</span>
+          </div>
+        </div>
+
+        <div class="footer-bottom">
+          <span>Solar System Explorer for Kids · Crisp Observatory Static Edition</span>
+          <nav class="footer-nav" aria-label="Footer navigation">
+            <a href="index.html">Home</a>
+            <a href="planets.html">Planets</a>
+            <a href="calculator.html">Calculator</a>
+            <a href="about.html">About</a>
+          </nav>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>
